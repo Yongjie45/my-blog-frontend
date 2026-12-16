@@ -11,6 +11,7 @@
       :key="post._id" 
       class="post-card"
       shadow="hover"
+      @click="goDetail(post._id)"
     >
       <template #header>
         <div class="card-header">
@@ -28,7 +29,9 @@
 import { ref, onMounted } from 'vue'
 import axios from 'axios'
 import { ElMessage } from 'element-plus'
+import { useRouter } from 'vue-router'
 
+const router = useRouter()
 const posts = ref([])
 
 // 获取文章列表
@@ -40,6 +43,10 @@ const fetchPosts = async () => {
     console.error(err)
     ElMessage.error('获取文章列表失败')
   }
+}
+
+const goDetail = (id) => {
+  router.push(`/post/${id}`)
 }
 
 // 页面加载时立刻请求数据
@@ -60,6 +67,7 @@ h2 {
 }
 .post-card {
   margin-bottom: 20px;
+  cursor: pointer;
 }
 .card-header {
   display: flex;
